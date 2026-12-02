@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090b10">
+  <meta name="color-scheme" content="dark">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Tokens">
+  <meta name="description" content="Private tracker for AI token and usage limits.">
+  <title>AI Token Tracker</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="lock" class="lock" hidden>
+    <div class="lock-card">
+      <img class="lock-icon" src="icon-192.png" alt="">
+      <h1>AI Token Tracker</h1>
+      <p class="lock-copy">Enter your passcode to decrypt usage data on this device. It stays on the phone and is not sent anywhere.</p>
+      <form id="unlock-form" autocomplete="off">
+        <label class="sr-only" for="passcode">Passcode</label>
+        <input id="passcode" type="password" name="passcode" inputmode="text" autocomplete="current-password" placeholder="Passcode" required>
+        <button type="submit" id="unlock-btn">Unlock</button>
+      </form>
+      <p id="lock-error" class="error" hidden></p>
+    </div>
+  </div>
+
+  <main id="app" hidden>
+    <header class="top">
+      <div>
+        <p class="eyebrow">Usage</p>
+        <h1>AI Token Tracker</h1>
+        <p class="checked">Last checked <time id="updated-at">—</time></p>
+      </div>
+      <button type="button" id="lock-btn" class="ghost">Lock</button>
+    </header>
+
+    <div id="install-hint" class="hint" hidden>
+      Add this to your Home Screen: tap the Share button, then <strong>Add to Home Screen</strong>.
+    </div>
+
+    <section id="notes" class="notes" hidden></section>
+
+    <section>
+      <h2>Overview</h2>
+      <div id="cards" class="cards"></div>
+    </section>
+
+    <section>
+      <h2>Usage</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>AI</th>
+              <th>Used</th>
+              <th>Left</th>
+              <th>Resets</th>
+            </tr>
+          </thead>
+          <tbody id="usage-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
